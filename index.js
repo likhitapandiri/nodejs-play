@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import cityRouter from "./Controller/CityController.js";
+import arrayRouter from "./Controller/arrayController.js";
 const app = express();
 
 app.use(cors());
@@ -13,6 +13,8 @@ app.get("/health", (req, res) => {
     port: this.port,
   });
 });
+
+app.use('/arrays',arrayRouter);
 
 app.listen(3000, () => {
   "server is listening on port 3000";
