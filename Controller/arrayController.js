@@ -1,4 +1,7 @@
 import express from "express";
+//Ordered list of items (can be numbers, strings, objects, anything).
+//Allows duplicates.
+//Use when: You need ordered data and often use indexing, loops, or filters.
 const arrayRouter = express.Router();
 let cities = [];
 
