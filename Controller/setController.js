@@ -17,6 +17,7 @@ function getCities(req,res){
 
 function saveCity(req,res){
    const {city} = req.body;
+   //Check if already exists.
    if(cities.has(city)){
     return res.status(200).json("city already to favs");
    }
@@ -29,11 +30,13 @@ function deleteCity(req,res) {
    if(!cities.has(city)){
     return res.status(200).json("City not found in favs");
    }
+   //remove the given value
    cities.delete(city);
    res.status(200).json("city removed from favs");
 }
 
 function clearAllCities(req,res){
+    //Remove everything.
     cities.clear();
     res.status(200).json("removed all cities from favs");
 }
